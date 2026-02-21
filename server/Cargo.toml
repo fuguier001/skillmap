@@ -1,0 +1,43 @@
+[package]
+name = "skillmap-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Web 框架
+axum = { version = "0.7", features = ["multipart"] }
+tokio = { version = "1.35", features = ["full"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["fs", "cors", "trace"] }
+
+# 数据库
+sea-orm = { version = "0.12", features = ["sqlx-sqlite", "runtime-tokio-rustls", "macros"] }
+sqlx = "0.7"
+
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Markdown 解析
+pulldown-cmark = "0.11"
+regex = "1"
+
+# 安全扫描
+tree-sitter = "0.20"
+
+# 工具
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# 环境变量
+dotenv = "0.15"
+
+# 验证
+validator = { version = "0.16", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3.8"
